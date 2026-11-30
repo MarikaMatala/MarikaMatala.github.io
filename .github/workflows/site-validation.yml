@@ -46,7 +46,6 @@ jobs:
         run: |
           node --check script.js
           node --check gothic-enhancements.js
-          node --check The-Cultured-Vault-demo.js
           node --check The-Cultured-Vault-demo/app.js
           node --check The-Cultured-Vault-demo/sw.js
           node --check remote-job-fit-demo.js
