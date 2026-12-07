@@ -1,6 +1,6 @@
 # The Cultured Vault — browser demo
 
-<!-- Last reviewed: 2026-11-30. -->
+<!-- Last reviewed: 2026-12-07. -->
 
 > Culture worth discovering. Stories worth remembering.
 
