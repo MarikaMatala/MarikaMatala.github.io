@@ -87,7 +87,7 @@ try { localStorage.removeItem("cultured-vault-bookrank-v1"); } catch { /* Storag
 const ui = {
 en:{count: n => `Showing ${n} works`, review:"Show details", hide:"Hide details", saved:"Demo review saved in this browser.", suggestionSaved:"Suggestion saved in this browser. It is not sent to the maintainer."}
 };
-let language = "en";
+const language = "en";
 let activeCategory = "all";
 let cataloguePage = 0;
 const cataloguePageSize = 36;
@@ -120,7 +120,7 @@ function getLocalSuggestions(){try{return JSON.parse(localStorage.getItem(sugges
 // FUNCTION SECTION END: getLocalSuggestions. The next section starts at the next function or at the end of the file.
 function setLanguage(next){
  if(next!=="en")return;
- language=next;document.documentElement.lang=language;
+ document.documentElement.lang="en";
  // Keep language changes text-only: rich headings use separate spans and <em> elements in HTML.
  document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[language]});
  document.querySelectorAll("[data-en-placeholder]").forEach(el=>{el.placeholder=el.dataset[language+"Placeholder"]});
@@ -164,7 +164,7 @@ function renderCatalogue(){
   const previousPage=document.getElementById("catalogue-prev");
   const nextPage=document.getElementById("catalogue-next");
   const pageStatus=document.getElementById("catalogue-page-status");
-  if(pagination&&previousPage&&nextPage&&pageStatus){pagination.hidden=list.length<=cataloguePageSize;previousPage.disabled=cataloguePage===0;nextPage.disabled=cataloguePage>=totalPages-1;pageStatus.textContent=(language==="fi"?"Sivu ":"Page ")+(cataloguePage+1)+" / "+totalPages+" · "+visibleList.length+(language==="fi"?" teosta näkyvissä":" works shown");}
+  if(pagination&&previousPage&&nextPage&&pageStatus){pagination.hidden=list.length<=cataloguePageSize;previousPage.disabled=cataloguePage===0;nextPage.disabled=cataloguePage>=totalPages-1;pageStatus.textContent=("Page ")+(cataloguePage+1)+" / "+totalPages+" · "+visibleList.length+(" works shown");}
   document.getElementById("empty-state").hidden=list.length!==0;
   alphabetNav.replaceChildren();
   numericNav.replaceChildren();
@@ -173,19 +173,19 @@ function renderCatalogue(){
   numericNav.hidden=!showIndex;
   indexStickyShell.hidden=!showIndex;
   if(alphabetical&&list.length){
-    const firstCharacters=list.map(work=>work.title.trim().charAt(0).toLocaleUpperCase(language==="fi"?"fi":"en"));
+    const firstCharacters=list.map(work=>work.title.trim().charAt(0).toLocaleUpperCase("en"));
     const availableLetters=new Set(firstCharacters.filter(first=>/^[A-ZÅÄÖ]$/i.test(first)));
     const availableNumbers=new Set(firstCharacters.filter(first=>/^\d$/.test(first)));
     const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ".split("");
-    const label=document.createElement("span");label.className="alphabet-label";label.textContent=language==="fi"?"Siirry kirjaimeen:":"Jump to letter:";alphabetNav.append(label);
+    const label=document.createElement("span");label.className="alphabet-label";label.textContent="Jump to letter:";alphabetNav.append(label);
     letters.forEach(letter=>{
-      const button=document.createElement("button");button.type="button";button.className="alphabet-link";button.textContent=letter;button.dataset.letter=letter;button.disabled=!availableLetters.has(letter);button.setAttribute("aria-label",(language==="fi"?"Siirry kirjaimeen ":"Jump to letter ")+letter);
-      button.addEventListener("click",()=>{const targetIndex=list.findIndex(work=>work.title.trim().charAt(0).toLocaleUpperCase(language==="fi"?"fi":"en")===letter);if(targetIndex>=0){cataloguePage=Math.floor(targetIndex/cataloguePageSize);renderCatalogue();const target=document.getElementById("catalogue-letter-"+letter);if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
+      const button=document.createElement("button");button.type="button";button.className="alphabet-link";button.textContent=letter;button.dataset.letter=letter;button.disabled=!availableLetters.has(letter);button.setAttribute("aria-label",("Jump to letter ")+letter);
+      button.addEventListener("click",()=>{const targetIndex=list.findIndex(work=>work.title.trim().charAt(0).toLocaleUpperCase("en")===letter);if(targetIndex>=0){cataloguePage=Math.floor(targetIndex/cataloguePageSize);renderCatalogue();const target=document.getElementById("catalogue-letter-"+letter);if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
       alphabetNav.append(button);
     });
-    const numberLabel=document.createElement("span");numberLabel.className="alphabet-label";numberLabel.textContent=language==="fi"?"Siirry numerolla:":"Jump to number:";numericNav.append(numberLabel);
+    const numberLabel=document.createElement("span");numberLabel.className="alphabet-label";numberLabel.textContent="Jump to number:";numericNav.append(numberLabel);
     "0123456789".split("").forEach(number=>{
-      const button=document.createElement("button");button.type="button";button.className="alphabet-link";button.textContent=number;button.dataset.number=number;button.disabled=!availableNumbers.has(number);button.setAttribute("aria-label",(language==="fi"?"Siirry numerolla ":"Jump to number ")+number);
+      const button=document.createElement("button");button.type="button";button.className="alphabet-link";button.textContent=number;button.dataset.number=number;button.disabled=!availableNumbers.has(number);button.setAttribute("aria-label",("Jump to number ")+number);
       button.addEventListener("click",()=>{const targetIndex=list.findIndex(work=>work.title.trim().charAt(0)===number);if(targetIndex>=0){cataloguePage=Math.floor(targetIndex/cataloguePageSize);renderCatalogue();const target=document.getElementById("catalogue-number-"+number);if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
       numericNav.append(button);
     });
@@ -193,13 +193,13 @@ function renderCatalogue(){
   let previousGroup="";
   visibleList.forEach(work=>{
    if(alphabetical){
-    const first=work.title.trim().charAt(0).toLocaleUpperCase(language==="fi"?"fi":"en");
+    const first=work.title.trim().charAt(0).toLocaleUpperCase("en");
     const isNumber=/^\d$/.test(first);
     const group=isNumber?"number:"+first:"letter:"+( /^[A-ZÅÄÖ]$/i.test(first)?first:"#");
     if(group!==previousGroup){
       const heading=document.createElement("h3");
-      if(isNumber){heading.className="catalogue-number-heading";heading.id="catalogue-number-"+first;heading.textContent=first;heading.setAttribute("aria-label",(language==="fi"?"Numero ":"Number ")+first);}
-      else{const letter=group.slice(7);heading.className="catalogue-letter-heading";heading.id="catalogue-letter-"+letter;heading.textContent=letter;heading.setAttribute("aria-label",(language==="fi"?"Kirjain ":"Letter ")+letter);}
+      if(isNumber){heading.className="catalogue-number-heading";heading.id="catalogue-number-"+first;heading.textContent=first;heading.setAttribute("aria-label",("Number ")+first);}
+      else{const letter=group.slice(7);heading.className="catalogue-letter-heading";heading.id="catalogue-letter-"+letter;heading.textContent=letter;heading.setAttribute("aria-label",("Letter ")+letter);}
       grid.append(heading);previousGroup=group;
     }
    }
@@ -230,13 +230,13 @@ function renderLocalReviews(){
   const work=works.find(w=>w.id===review.id);if(!work)return;
   const item=document.createElement("article");item.className="local-review";
   const heading=document.createElement("strong");heading.textContent=work.title+" · Your rating: "+review.rating+"/10";
-  const comment=document.createElement("p");comment.textContent=review.comment|| (language==="fi"?"Ei kommenttia.":"No comment.");
+  const comment=document.createElement("p");comment.textContent=review.comment|| ("No comment.");
   item.append(heading,comment);container.append(item);
  });
 }
 // Renders the user's own work suggestions saved in the browser.
 // FUNCTION SECTION END: renderLocalReviews. The next section starts at the next function or at the end of the file.
-function renderLocalSuggestions(){const container=document.getElementById("local-suggestion-list");if(!container)return;container.replaceChildren();getLocalSuggestions().forEach(item=>{const card=document.createElement("article");card.className="local-review";const heading=document.createElement("strong");heading.textContent=item.title+" · "+(typeLabels[language][item.type]||item.type);const details=document.createElement("p");details.textContent=[item.year||"",item.creator||"",item.note||""].filter(Boolean).join(" · ")||(language==="fi"?"Ei lisätietoja.":"No extra details.");card.append(heading,details);container.append(card)});}
+function renderLocalSuggestions(){const container=document.getElementById("local-suggestion-list");if(!container)return;container.replaceChildren();getLocalSuggestions().forEach(item=>{const card=document.createElement("article");card.className="local-review";const heading=document.createElement("strong");heading.textContent=item.title+" · "+(typeLabels[language][item.type]||item.type);const details=document.createElement("p");details.textContent=[item.year||"",item.creator||"",item.note||""].filter(Boolean).join(" · ")||("No extra details.");card.append(heading,details);container.append(card)});}
 // Populates the review selector with works from the catalogue.
 // FUNCTION SECTION END: renderLocalSuggestions. The next section starts at the next function or at the end of the file.
 function populateReviewSelect(){
@@ -263,22 +263,22 @@ document.getElementById("personal-review-form").addEventListener("submit",event=
  if(!Number.isFinite(rating)||rating<1||rating>10){return}
  const reviews=getLocalReviews();const entry={id,rating,comment,createdAt:new Date().toISOString()};const cleaned=reviews.filter(item=>item.id!==id);cleaned.push(entry);
  try{localStorage.setItem(storageKey,JSON.stringify(cleaned));document.getElementById("review-status").textContent=ui[language].saved;document.getElementById("review-comment").value="";renderLocalReviews()}
- catch{document.getElementById("review-status").textContent=language==="fi"?"Selaimen tallennustila ei ole käytettävissä.":"Browser storage is unavailable."}
+ catch{document.getElementById("review-status").textContent="Browser storage is unavailable."}
 });
 
-document.getElementById("suggestion-form").addEventListener("submit",event=>{event.preventDefault();const title=document.getElementById("suggestion-title").value.trim();const type=document.getElementById("suggestion-type").value;const yearValue=document.getElementById("suggestion-year").value;const creator=document.getElementById("suggestion-creator").value.trim();const note=document.getElementById("suggestion-note").value.trim();if(!title)return;const existing=[...works.map(w=>w.title.toLocaleLowerCase()),...getLocalSuggestions().map(w=>w.title.toLocaleLowerCase())];if(existing.includes(title.toLocaleLowerCase())){document.getElementById("suggestion-status").textContent=language==="fi"?"Teos löytyy jo katalogista tai ehdotuksista.":"This work is already in the catalogue or suggestions.";return;}const suggestions=getLocalSuggestions();suggestions.push({title,type,year:yearValue?Number(yearValue):null,creator,note,createdAt:new Date().toISOString()});try{localStorage.setItem(suggestionStorageKey,JSON.stringify(suggestions));document.getElementById("suggestion-status").textContent=ui[language].suggestionSaved;event.target.reset();renderLocalSuggestions()}catch{document.getElementById("suggestion-status").textContent=language==="fi"?"Selaimen tallennustila ei ole käytettävissä.":"Browser storage is unavailable."}});
+document.getElementById("suggestion-form").addEventListener("submit",event=>{event.preventDefault();const title=document.getElementById("suggestion-title").value.trim();const type=document.getElementById("suggestion-type").value;const yearValue=document.getElementById("suggestion-year").value;const creator=document.getElementById("suggestion-creator").value.trim();const note=document.getElementById("suggestion-note").value.trim();if(!title)return;const existing=[...works.map(w=>w.title.toLocaleLowerCase()),...getLocalSuggestions().map(w=>w.title.toLocaleLowerCase())];if(existing.includes(title.toLocaleLowerCase())){document.getElementById("suggestion-status").textContent="This work is already in the catalogue or suggestions.";return;}const suggestions=getLocalSuggestions();suggestions.push({title,type,year:yearValue?Number(yearValue):null,creator,note,createdAt:new Date().toISOString()});try{localStorage.setItem(suggestionStorageKey,JSON.stringify(suggestions));document.getElementById("suggestion-status").textContent=ui[language].suggestionSaved;event.target.reset();renderLocalSuggestions()}catch{document.getElementById("suggestion-status").textContent="Browser storage is unavailable."}});
 
 // The interface is English-only; no language switcher is provided.
 setLanguage("en");
 const alphabetJumpInput=document.getElementById("alphabet-jump-input");
 alphabetJumpInput.addEventListener("input",()=>{
- const initial=alphabetJumpInput.value.trim().toLocaleUpperCase(language==="fi"?"fi":"en");
+ const initial=alphabetJumpInput.value.trim().toLocaleUpperCase("en");
  const isNumber=/^\d$/.test(initial);
  const isLetter=/^[A-ZÅÄÖ]$/i.test(initial);
  if(!isNumber&&!isLetter)return;
  sortSelect.value="title";
  const matching=filteredWorks();
- const targetIndex=matching.findIndex(work=>{const first=work.title.trim().charAt(0).toLocaleUpperCase(language==="fi"?"fi":"en");return first===initial;});
+ const targetIndex=matching.findIndex(work=>{const first=work.title.trim().charAt(0).toLocaleUpperCase("en");return first===initial;});
  cataloguePage=targetIndex>=0?Math.floor(targetIndex/cataloguePageSize):0;
  renderCatalogue();
  const targetId=isNumber?"catalogue-number-"+initial:"catalogue-letter-"+initial;
