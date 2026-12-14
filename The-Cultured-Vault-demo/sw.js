@@ -16,7 +16,7 @@ const APP_SHELL = [
   "./sources.html",
   "./LICENSE",
   "./styles.css",
-  "./app.js?v=2",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./icons/vault-icon.svg",
   "./icons/vault-maskable.svg"
