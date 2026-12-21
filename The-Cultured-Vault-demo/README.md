@@ -1,6 +1,6 @@
 # The Cultured Vault — browser demo
 
-<!-- Last reviewed: 2026-12-14. -->
+<!-- Last reviewed: 2026-12-21. -->
 
 > Culture worth discovering. Stories worth remembering.
 
@@ -13,14 +13,17 @@ The Cultured Vault is a static cultural-catalogue prototype for exploring films,
 
 ## Current features
 
-- A manually curated catalogue of 1,000 works across eight media categories.
+- A manually curated catalogue of 1,100 works across eight media categories.
 - Search by title, creator, country and genre.
 - Category filters and sorting by title, original catalogue order (Featured) or release year.
 - A–Z and 0–9 navigation, including a one-character jump field.
 - Pagination at 36 catalogue entries per page.
 - External lookup links on each work: IMDb search and a Google search restricted to Rotten Tomatoes pages. Book entries also link to Open Library search.
+- 100 December 2026 Finnish-market additions covering Netflix, Disney+, HBO Max, Yle Areena, Prime Video and current cinema releases.
+- Dated availability labels (checked 21 December 2026); service and cinema availability can change by region and date.
+- One clearly attributed public editorial review by the project owner for the Netflix series Ökyhuijarit (original title: Grifters), rated 6.5/10.
 - Personal demo ratings and optional comments, stored in the visitor's current browser.
-- Catalogue-card rating labels use placeholder test text (`Test test · test numbers`), not real owner ratings or visitor reviews.
+- Catalogue-card rating labels use placeholder test text (`Test test · test numbers`) unless a work has an explicitly attributed owner review. The Ökyhuijarit review is project editorial content; visitor ratings remain browser-local.
 - A local-only form for suggesting works.
 - English-only interface.
 - Responsive dark interface with bronze, silver and gold accents.
@@ -38,7 +41,7 @@ See [Sources and licences](sources.html) for the current list of services and th
 
 ## Visitor data and privacy
 
-The suggestion and rating forms are local browser demonstrations. Catalogue-card rating text is a placeholder only, not a real score or review. No project-owner ratings or visitor reviews are published:
+The suggestion and rating forms are local browser demonstrations. Catalogue-card rating text is a placeholder except for explicitly attributed editorial owner reviews such as Ökyhuijarit. The Ökyhuijarit owner review is published as editorial catalogue content. Visitor ratings and comments are not published:
 
 - Suggestions, ratings and optional comments are stored in the visitor's own browser using `localStorage`.
 - Entries are not sent to the maintainer, shared with other visitors or added to the public catalogue.
