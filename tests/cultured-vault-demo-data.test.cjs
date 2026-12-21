@@ -48,24 +48,35 @@ function readAdditionalWorks() {
   return JSON.parse(readBalancedArray(appSource, arrayStart));
 }
 
-test("the demo contains 1,000 uniquely identified catalogue works", () => {
+test("the demo contains 1,100 uniquely identified catalogue works", () => {
   const objectIds = [...appSource.matchAll(/(?:id:|"id":)"([^"]+)"/g)]
     .map((match) => match[1]);
   const additionalIds = readAdditionalWorks().map((entry) => entry[0]);
   const allIds = [...objectIds, ...additionalIds];
 
-  assert.equal(objectIds.length, 900, "the primary catalogue should contain 900 works");
+  assert.equal(objectIds.length, 1000, "the primary catalogue should contain 1,000 works");
   assert.equal(additionalIds.length, 100, "the additional catalogue should contain 100 works");
-  assert.equal(allIds.length, 1000, "the complete catalogue should contain 1,000 works");
+  assert.equal(allIds.length, 1100, "the complete catalogue should contain 1,100 works");
   assert.equal(new Set(allIds).size, allIds.length, "catalogue IDs must be unique");
 });
 
-test("catalogue records contain no project-owner ratings or reviews", () => {
+test("the December release additions include dated availability and the attributed owner review", () => {
   const additionalWorks = readAdditionalWorks();
 
   assert.equal(additionalWorks.length, 100);
   assert.ok(additionalWorks.every((entry) => entry.length === 7));
-  assert.doesNotMatch(appSource, /ownerReview|ownerScore|notRated|owner:\s*(?:0|null)/);
+  const marker = "const currentReleaseWorks = ";
+  const markerIndex = appSource.indexOf(marker);
+  assert.notEqual(markerIndex, -1, "December release dataset should exist");
+  const arrayStart = appSource.indexOf("[", markerIndex);
+  const currentWorks = JSON.parse(readBalancedArray(appSource, arrayStart));
+  assert.equal(currentWorks.length, 100, "exactly 100 current additions should exist");
+  assert.equal(new Set(currentWorks.map((work) => work.id)).size, 100, "new catalogue IDs must be unique");
+  assert.ok(currentWorks.every((work) => work.availability && work.availabilityChecked === "2026-12-21"));
+  const ownerReview = currentWorks.find((work) => work.title === "Ökyhuijarit");
+  assert.equal(ownerReview.ownerRating, 6.5);
+  assert.match(ownerReview.ownerReview, /loppua kohden kokonaisuus kuitenkin lässähti/i);
+  assert.match(appSource, /Marika’s review/);
   assert.match(appSource, /Test test · test numbers/);
   assert.match(appSource, /Placeholder test data, not a real rating/);
 });
@@ -74,9 +85,9 @@ test("the visible catalogue count and English documentation agree with the datas
   const html = fs.readFileSync(path.join(demoPath, "index.html"), "utf8");
   const readme = fs.readFileSync(path.join(demoPath, "README.md"), "utf8");
 
-  assert.match(html, /id="total-count">1,000</);
+  assert.match(html, /id="total-count">1,100</);
   assert.match(html, /data-en="works in catalogue"/);
-  assert.match(readme, /catalogue of 1,000 works/);
+  assert.match(readme, /catalogue of 1,100 works/);
   assert.doesNotMatch(readme, /550-entry sample catalogue|536 additions \(550 entries total\)/);
 });
 
