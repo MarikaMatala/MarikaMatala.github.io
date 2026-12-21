@@ -73,10 +73,14 @@ test("the December release additions include dated availability and the attribut
   assert.equal(currentWorks.length, 100, "exactly 100 current additions should exist");
   assert.equal(new Set(currentWorks.map((work) => work.id)).size, 100, "new catalogue IDs must be unique");
   assert.ok(currentWorks.every((work) => work.availability && work.availabilityChecked === "2026-12-21"));
-  const ownerReview = currentWorks.find((work) => work.title === "Ökyhuijarit");
+  const ownerReview = currentWorks.find((work) => work.id === "current-okyhuijarit");
+  assert.equal(ownerReview.title, "Grifters");
+  assert.equal(ownerReview.originalTitle, "Ökyhuijarit");
   assert.equal(ownerReview.ownerRating, 6.5);
-  assert.match(ownerReview.ownerReview, /loppua kohden kokonaisuus kuitenkin lässähti/i);
-  assert.match(appSource, /Marika’s review/);
+  assert.match(ownerReview.ownerReview, /ending felt unsatisfying to me/i);
+  assert.match(appSource, /Site creator’s review/);
+  assert.match(appSource, /function renderCreatorReviewArchive/);
+  assert.match(appSource, /creator-review-archive/);
   assert.match(appSource, /Test test · test numbers/);
   assert.match(appSource, /Placeholder test data, not a real rating/);
 });
@@ -87,6 +91,11 @@ test("the visible catalogue count and English documentation agree with the datas
 
   assert.match(html, /id="total-count">1,100</);
   assert.match(html, /data-en="works in catalogue"/);
+  assert.match(html, /data-tab-target="creator-reviews">Creator’s reviews/);
+  assert.match(html, /data-tab-panel="creator-reviews"/);
+  assert.match(html, /Reviews by the site creator/);
+  assert.doesNotMatch(html, /Marika’s reviews|Marika’s review/);
+  assert.doesNotMatch(appSource, /Marika’s rating|Marika’s review/);
   assert.match(readme, /catalogue of 1,100 works/);
   assert.doesNotMatch(readme, /550-entry sample catalogue|536 additions \(550 entries total\)/);
 });
