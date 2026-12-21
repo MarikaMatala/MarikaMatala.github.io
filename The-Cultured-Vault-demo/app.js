@@ -11,7 +11,7 @@
 // ---------------------------------------------------------------------------
 const works = [
 {id:"film-the-godfather-1972",title:"The Godfather",creator:"Francis Ford Coppola",type:"film",year:1972,genres:["Crime","Drama"],country:"United States"},
-{id:"film-spirited-away-2001",title:"Spirited Away",creator:"Hayao Miyazaki",type:"animation",year:2001,genres:["Adventure","Fantasy"],country:"Japan"},
+{id:"film-spirited-away-2001",title:"Spirited Away",creator:"Hayao Miyazaki",type:"animation",year:2001,genres:["Adventure","Fantasy"],country:"Japan",ownerRating:9,ownerReview:"Spirited Away is one of those films I never get tired of watching. I enjoy Studio Ghibli's films, and this is one I have returned to many times.\n\nThe visual world is fascinating, beautifully detailed and full of imagination. Every scene feels carefully crafted, and the atmosphere draws you into its world. The animation has a distinctive charm that makes the film memorable even after repeated viewings.\n\nIt is a wonderful example of visual storytelling and imaginative filmmaking. A film I am always happy to revisit."},
 {id:"film-parasite-2019",title:"Parasite",creator:"Bong Joon-ho",type:"film",year:2019,genres:["Thriller","Drama"],country:"South Korea"},
 {id:"film-blade-runner-1982",title:"Blade Runner",creator:"Ridley Scott",type:"film",year:1982,genres:["Science fiction","Neo-noir"],country:"United States"},
 {id:"series-twin-peaks-1990",title:"Twin Peaks",creator:"David Lynch & Mark Frost",type:"series",year:1990,genres:["Mystery","Drama"],country:"United States"},
