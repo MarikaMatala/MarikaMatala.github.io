@@ -296,3 +296,12 @@ select,input,textarea{background:#151310;color:var(--text);border:1px solid var(
 .owner-rating{color:var(--bronze);font-size:.9rem;font-weight:750}
 .owner-review{margin-top:.7rem;padding:.8rem;border-left:3px solid var(--bronze);background:rgba(193,139,85,.08)}
 .owner-review p{line-height:1.6}
+
+
+/* Public archive of editorial reviews written by the site creator. */
+.creator-review-archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin-top:1.5rem}
+.creator-review-card{padding:1.2rem;border:1px solid var(--line,rgba(193,139,85,.35));border-radius:1rem;background:var(--panel,rgba(255,255,255,.025));box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.creator-review-heading h3{margin:0;font-family:inherit;font-size:1.3rem;line-height:1.25}
+.creator-review-original-title,.creator-review-metadata,.creator-review-genres{margin:.4rem 0;color:var(--muted);font-size:.82rem}
+.creator-review-rating{display:inline-flex;margin:.75rem 0;padding:.35rem .65rem;border:1px solid var(--bronze);border-radius:999px;color:var(--bronze);font-weight:750}
+.creator-review-text{margin:.2rem 0 0;line-height:1.7;white-space:pre-line}
