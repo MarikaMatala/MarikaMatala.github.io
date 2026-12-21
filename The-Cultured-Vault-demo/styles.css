@@ -289,3 +289,10 @@ select,input,textarea{background:#151310;color:var(--text);border:1px solid var(
 /* Explicit placeholder label; never present demo text as a real rating. */
 .rating-placeholder{color:var(--muted);font-size:.82rem;font-style:italic}
 .test-data-notice{margin:12px 0;padding:12px 16px;border-left:3px solid var(--bronze);background:rgba(193,139,85,.08);color:var(--muted);font-size:.88rem}
+
+/* Editorial catalogue metadata: availability and owner-authored review. */
+.availability-label{display:inline-flex;align-self:flex-start;margin:.45rem 0 .2rem;padding:.3rem .55rem;border:1px solid var(--bronze);border-radius:999px;background:rgba(193,139,85,.09);color:var(--text);font-size:.76rem;font-weight:650;letter-spacing:.01em}
+.availability-date{margin:.65rem 0;color:var(--muted);font-size:.78rem}
+.owner-rating{color:var(--bronze);font-size:.9rem;font-weight:750}
+.owner-review{margin-top:.7rem;padding:.8rem;border-left:3px solid var(--bronze);background:rgba(193,139,85,.08)}
+.owner-review p{line-height:1.6}
