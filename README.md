@@ -1,16 +1,13 @@
 # Portfolio | Marika Matalamäki
 
-**Live website:** [marikamatala.github.io](https://marikamatala.github.io/)
+<p>
+  <a href="https://marikamatala.github.io/"><img src="https://img.shields.io/badge/Live%20Portfolio-Open%20website-8E3F27?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Open live portfolio"></a>
+  <a href="https://github.com/MarikaMatala"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
+</p>
 
-A bilingual personal portfolio presenting selected work, projects, skills and experience across ICT, web development, UI/UX, visual design, digital media and communications.
+A bilingual portfolio website presenting selected projects, work samples and experience across ICT, web development, UI/UX, visual design, digital media and communications. **The purpose is to make my practical skills and creative-technical work easy to explore.**
 
-## About
-
-I graduated from **JAMK University of Applied Sciences in May 2026** with a Bachelor of Engineering in Information and Communications Technology. My background combines application development and digital media with practical experience in web development, visual communication and media production.
-
-I’m interested in paid entry-level and junior roles, and graduate or trainee opportunities open to graduates. Remote work can start immediately. On-site work in the Helsinki metropolitan area is possible from **February–March 2027 at the earliest**, after relocating. I also consider suitable opportunities in Jyväskylä and remote work.
-
-## Explore the portfolio
+## Explore
 
 | Page | Content |
 |---|---|
@@ -23,22 +20,28 @@ I’m interested in paid entry-level and junior roles, and graduate or trainee o
 
 ## Technologies
 
-The site is a static **HTML, CSS and JavaScript** project published with GitHub Pages. It does not require a build step or npm dependencies. PrismJS is used for C# syntax highlighting on the work-samples page.
+Static **HTML, CSS and JavaScript**, published with GitHub Pages. PrismJS provides C# syntax highlighting on the work-samples page. No build step or npm dependencies are required.
 
-## Development and quality
+## Try it locally
 
-The repository includes documentation for development, testing, accessibility and security. GitHub Actions runs automated site checks.
+1. Clone or download this repository.
+2. Open `index.html` in a browser, or start a local server from the repository folder:
+
+```bash
+python -m http.server 8000
+```
+
+3. Visit `http://localhost:8000`.
+
+You can also explore the [live portfolio](https://marikamatala.github.io/) without installing anything.
+
+## Quality and documentation
+
+GitHub Actions runs automated site checks. The repository also includes:
 
 - [Development guide](DEVELOPMENT.md)
 - [Testing guide](TESTING.md)
 - [Accessibility notes](ACCESSIBILITY.md)
 - [Security policy](SECURITY.md)
 
-## Repository structure
-
-The repository contains the portfolio pages, shared styles and scripts, images and work-sample assets, selected browser demos, documentation, and GitHub Actions workflows. See the folders and files in the repository for the current implementation.
-
-## Status
-
-The portfolio is an actively maintained static website. Content, work samples and technical improvements are added incrementally.
-
+The site is actively maintained; new work samples and improvements are added incrementally.
