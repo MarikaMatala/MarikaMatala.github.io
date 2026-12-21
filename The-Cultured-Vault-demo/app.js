@@ -224,14 +224,14 @@ function renderCatalogue(){
    const title=document.createElement("h3");title.textContent=work.title;card.append(title);
    if(work.creator){const creator=document.createElement("p");creator.className="work-creator";creator.textContent=work.creator;card.append(creator);}
    if(work.genres?.length){const genres=document.createElement("div");genres.className="genre-list";work.genres.forEach(g=>{const tag=document.createElement("span");tag.textContent=g;genres.append(tag)});card.append(genres);}
-   const rating=document.createElement("div");rating.className="rating-strip";if(Number.isFinite(work.ownerRating)){const ownerScore=document.createElement("strong");ownerScore.className="owner-rating";ownerScore.textContent="Marika’s rating: "+work.ownerRating+"/10";rating.append(ownerScore)}else{const placeholder=document.createElement("span");placeholder.className="rating-placeholder";placeholder.textContent="Test test · test numbers";placeholder.setAttribute("aria-label","Placeholder test data, not a real rating");rating.append(placeholder)}card.append(rating);if(work.availability){const availability=document.createElement("p");availability.className="availability-label";availability.textContent=work.availability+" · "+(work.availabilityNote||"Availability may change");card.append(availability)}
+   const rating=document.createElement("div");rating.className="rating-strip";if(Number.isFinite(work.ownerRating)){const ownerScore=document.createElement("strong");ownerScore.className="owner-rating";ownerScore.textContent="Site creator’s rating: "+work.ownerRating+"/10";rating.append(ownerScore)}else{const placeholder=document.createElement("span");placeholder.className="rating-placeholder";placeholder.textContent="Test test · test numbers";placeholder.setAttribute("aria-label","Placeholder test data, not a real rating");rating.append(placeholder)}card.append(rating);if(work.availability){const availability=document.createElement("p");availability.className="availability-label";availability.textContent=work.availability+" · "+(work.availabilityNote||"Availability may change");card.append(availability)}
    const toggle=document.createElement("button");toggle.className="review-toggle";toggle.type="button";toggle.textContent=ui[language].review;toggle.setAttribute("aria-expanded","false");const reviews=document.createElement("div");reviews.hidden=true;toggle.addEventListener("click",()=>{reviews.hidden=!reviews.hidden;toggle.setAttribute("aria-expanded",String(!reviews.hidden));toggle.textContent=reviews.hidden?ui[language].review:ui[language].hide});
    const lookup=document.createElement("div");lookup.className="local-review";const lookupHeading=document.createElement("strong");lookupHeading.textContent="External reference links";lookup.append(lookupHeading);
    const imdbLink=document.createElement("a");imdbLink.href="https://www.imdb.com/find/?q="+encodeURIComponent(work.title);imdbLink.target="_blank";imdbLink.rel="noopener noreferrer";imdbLink.textContent="IMDb";lookup.append(imdbLink);
    // Rotten Tomatoes terms restrict direct deep links; this searches Google results limited to RT instead.
    const rtSearch=document.createElement("a");rtSearch.href="https://www.google.com/search?q="+encodeURIComponent("site:rottentomatoes.com "+work.title+(work.year?" "+work.year:""));rtSearch.target="_blank";rtSearch.rel="noopener noreferrer";rtSearch.textContent="Find on Rotten Tomatoes";lookup.append(rtSearch);
    if(work.type==="book"){const olLink=document.createElement("a");olLink.href="https://openlibrary.org/search?q="+encodeURIComponent(work.title+" "+(work.creator||""));olLink.target="_blank";olLink.rel="noopener noreferrer";olLink.textContent="Open Library";lookup.append(olLink)}
-   if(work.ownerReview){const ownerBlock=document.createElement("div");ownerBlock.className="local-review owner-review";const ownerHeading=document.createElement("strong");ownerHeading.textContent="Marika’s review";const ownerText=document.createElement("p");ownerText.textContent=work.ownerReview;ownerBlock.append(ownerHeading,ownerText);reviews.append(ownerBlock)}if(work.availabilityDate){const dateNote=document.createElement("p");dateNote.className="availability-date";dateNote.textContent="Availability checked 21 December 2026 · listed date: "+work.availabilityDate;reviews.append(dateNote)}reviews.append(lookup);card.append(toggle,reviews);grid.append(card);
+   if(work.ownerReview){const ownerBlock=document.createElement("div");ownerBlock.className="local-review owner-review";const ownerHeading=document.createElement("strong");ownerHeading.textContent="Site creator’s review";const ownerText=document.createElement("p");ownerText.textContent=work.ownerReview;ownerBlock.append(ownerHeading,ownerText);reviews.append(ownerBlock)}if(work.availabilityDate){const dateNote=document.createElement("p");dateNote.className="availability-date";dateNote.textContent="Availability checked 21 December 2026 · listed date: "+work.availabilityDate;reviews.append(dateNote)}reviews.append(lookup);card.append(toggle,reviews);grid.append(card);
   });
 }
 // ---------------------------------------------------------------------------
@@ -239,6 +239,49 @@ function renderCatalogue(){
 // ---------------------------------------------------------------------------
 // Renders the user's own reviews saved in the browser.
 // FUNCTION SECTION END: renderCatalogue. The next section starts at the next function or at the end of the file.
+function renderCreatorReviewArchive(){
+ const container=document.getElementById("creator-review-archive");
+ const emptyState=document.getElementById("creator-review-empty");
+ if(!container)return;
+ container.replaceChildren();
+ const publishedReviews=works
+  .filter(work=>Number.isFinite(work.ownerRating)&&typeof work.ownerReview==="string"&&work.ownerReview.trim())
+  .sort((a,b)=>a.title.localeCompare(b.title,"en"));
+ publishedReviews.forEach(work=>{
+  const card=document.createElement("article");
+  card.className="creator-review-card";
+  const heading=document.createElement("div");
+  heading.className="creator-review-heading";
+  const title=document.createElement("h3");
+  title.textContent=work.title;
+  heading.append(title);
+  if(work.originalTitle&&work.originalTitle!==work.title){
+   const original=document.createElement("p");
+   original.className="creator-review-original-title";
+   original.textContent="Original title: "+work.originalTitle;
+   heading.append(original);
+  }
+  const metadata=document.createElement("p");
+  metadata.className="creator-review-metadata";
+  metadata.textContent=[work.type,work.year,work.creator].filter(Boolean).join(" · ");
+  const rating=document.createElement("p");
+  rating.className="creator-review-rating";
+  rating.textContent="Site creator’s rating: "+work.ownerRating+"/10";
+  const review=document.createElement("p");
+  review.className="creator-review-text";
+  review.textContent=work.ownerReview;
+  card.append(heading,metadata,rating,review);
+  if(Array.isArray(work.genres)&&work.genres.length){
+   const genres=document.createElement("p");
+   genres.className="creator-review-genres";
+   genres.textContent="Genres: "+work.genres.join(", ");
+   card.append(genres);
+  }
+  container.append(card);
+ });
+ if(emptyState)emptyState.hidden=publishedReviews.length>0;
+}
+
 function renderLocalReviews(){
  const container=document.getElementById("local-review-list");container.replaceChildren();
  const reviews=getLocalReviews();
@@ -301,7 +344,7 @@ alphabetJumpInput.addEventListener("input",()=>{
  const target=document.getElementById(targetId);
  if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 });
-populateReviewSelect();renderCatalogue();renderLocalReviews();renderLocalSuggestions();
+populateReviewSelect();renderCatalogue();renderCreatorReviewArchive();renderLocalReviews();renderLocalSuggestions();
 // The demo always uses English, including when embedded in another page.
 
 
