@@ -43,5 +43,7 @@ GitHub Actions runs automated site checks. The repository also includes:
 - [Testing guide](TESTING.md)
 - [Accessibility notes](ACCESSIBILITY.md)
 - [Security policy](SECURITY.md)
+- [Portfolio website roadmap](ROADMAP.md) — implemented milestones, design rationale and potential improvements
+- [Changelog](CHANGELOG.md) — recorded repository changes
 
 The site is actively maintained; new work samples and improvements are added incrementally.
