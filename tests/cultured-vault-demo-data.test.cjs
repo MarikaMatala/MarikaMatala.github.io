@@ -91,9 +91,13 @@ test("the visible catalogue count and English documentation agree with the datas
 
   assert.match(html, /id="total-count">1,100</);
   assert.match(html, /data-en="works in catalogue"/);
-  assert.match(html, /data-tab-target="creator-reviews">Creator’s reviews/);
-  assert.match(html, /data-tab-panel="creator-reviews"/);
+  assert.match(html, /data-tab-target="reviews">Reviews/);
+  assert.doesNotMatch(html, /data-tab-target="creator-reviews"|data-tab-panel="creator-reviews"/);
   assert.match(html, /Reviews by the site creator/);
+  const reviewsPanel = html.match(/<div class="tab-panel" id="panel-reviews"[\\s\\S]*?(?=<div class="tab-panel about-panel")/)?.[0] || "";
+  assert.match(reviewsPanel, /id="creator-review-archive"/);
+  assert.match(reviewsPanel, /id="personal-review-form"/);
+  assert.match(html, /data-tab-target="contact">Contact/);
   assert.doesNotMatch(html, /Marika’s reviews|Marika’s review/);
   assert.doesNotMatch(appSource, /Marika’s rating|Marika’s review/);
   assert.match(readme, /catalogue of 1,100 works/);
