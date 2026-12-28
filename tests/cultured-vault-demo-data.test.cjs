@@ -94,7 +94,7 @@ test("the visible catalogue count and English documentation agree with the datas
   assert.match(html, /data-tab-target="reviews">Reviews/);
   assert.doesNotMatch(html, /data-tab-target="creator-reviews"|data-tab-panel="creator-reviews"/);
   assert.match(html, /Reviews by the site creator/);
-  const reviewsPanel = html.match(/<div class="tab-panel" id="panel-reviews"[\\s\\S]*?(?=<div class="tab-panel about-panel")/)?.[0] || "";
+  const reviewsPanel = html.match(/<div class="tab-panel" id="panel-reviews"[\s\S]*?(?=<div class="tab-panel about-panel")/)?.[0] || "";
   assert.match(reviewsPanel, /id="creator-review-archive"/);
   assert.match(reviewsPanel, /id="personal-review-form"/);
   assert.match(html, /data-tab-target="contact">Contact/);
