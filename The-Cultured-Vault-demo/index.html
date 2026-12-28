@@ -45,7 +45,7 @@
         <h1>The Cultured <span>Vault</span></h1>
         <p class="tagline" data-en="Culture worth discovering. Stories worth remembering.">Culture worth discovering. Stories worth remembering.</p>
       </div>
-      <div class="header-actions"><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="vault-navigation" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="vault-menu" id="vault-navigation" aria-label="Main navigation" hidden><button class="menu-tab is-active" type="button" data-tab-target="home">Collection</button><button class="menu-tab" type="button" data-tab-target="suggestions">Suggest a work</button><button class="menu-tab" type="button" data-tab-target="creator-reviews">Creator’s reviews</button><button class="menu-tab" type="button" data-tab-target="reviews">Visitor demo reviews</button><button class="menu-tab" type="button" data-tab-target="about">About the project</button><a class="menu-tab menu-link" href="sources.html">Sources and licences</a><button class="menu-tab" type="button" data-tab-target="contact">Contact</button></nav></div>
+      <div class="header-actions"><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="vault-navigation" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="vault-menu" id="vault-navigation" aria-label="Main navigation" hidden><button class="menu-tab is-active" type="button" data-tab-target="home">Collection</button><button class="menu-tab" type="button" data-tab-target="suggestions">Suggest a work</button><button class="menu-tab" type="button" data-tab-target="reviews">Reviews</button><button class="menu-tab" type="button" data-tab-target="about">About the project</button><a class="menu-tab menu-link" href="sources.html">Sources and licences</a><button class="menu-tab" type="button" data-tab-target="contact">Contact</button></nav></div>
     </header>
 
     <div class="tab-panel is-active" id="panel-home" data-tab-panel="home">
@@ -126,6 +126,17 @@
       </section>
     </section>
     <div class="tab-panel" id="panel-reviews" data-tab-panel="reviews" hidden>
+    <!-- Site-creator editorial reviews; kept separate from visitor-local ratings. -->
+          <section class="review-demo-section" aria-labelledby="creator-reviews-title">
+            <div class="section-heading">
+              <p class="eyebrow">THE CULTURED VAULT · EDITORIAL</p>
+              <h2 id="creator-reviews-title">Reviews by the site creator.</h2>
+              <p>Personal reviews of works watched and experienced by the creator of The Cultured Vault. Each entry includes an individual rating and an original review. These are separate from visitor demo ratings, which remain stored only in each visitor’s browser.</p>
+            </div>
+            <div class="creator-review-archive" id="creator-review-archive" aria-live="polite"></div>
+            <p class="empty-state" id="creator-review-empty" hidden>No published creator reviews yet.</p>
+          </section>
+
     <!-- Review-order example and browser-local demo review form. -->
     <section class="review-demo-section">
       <div class="section-heading">
@@ -152,18 +163,6 @@
 
     </div>
     
-
-    <section class="tab-panel creator-reviews-panel" id="panel-creator-reviews" data-tab-panel="creator-reviews" hidden>
-      <section class="review-demo-section" aria-labelledby="creator-reviews-title">
-        <div class="section-heading">
-          <p class="eyebrow">THE CULTURED VAULT · EDITORIAL</p>
-          <h2 id="creator-reviews-title">Reviews by the site creator.</h2>
-          <p>Personal reviews of works watched and experienced by the creator of The Cultured Vault. Each entry includes an individual rating and an original review. These are separate from visitor demo ratings, which remain stored only in each visitor’s browser.</p>
-        </div>
-        <div class="creator-review-archive" id="creator-review-archive" aria-live="polite"></div>
-        <p class="empty-state" id="creator-review-empty" hidden>No published creator reviews yet.</p>
-      </section>
-    </section>
 
     <div class="tab-panel about-panel" id="panel-about" data-tab-panel="about" hidden>
     <!-- Explain prototype limitations and local-only data handling. -->
