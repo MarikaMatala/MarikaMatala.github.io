@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 - Started a maintained changelog for this project.
 
 ### Changed
-- Project-management tasks are tracked through GitHub Issues and the cross-project [Portfolio Roadmap](https://github.com/MarikaMatala/MarikaMatala/blob/main/ROADMAP.md).
+- Added a public [Portfolio website roadmap](ROADMAP.md) describing verified implementation milestones, the reasons behind key decisions and potential future directions.
 
 ### Notes
 - Only verified, implemented changes should be recorded here. Planned work belongs in the roadmap or an issue, not under completed changes.
