@@ -21,7 +21,7 @@ The Cultured Vault is a static cultural-catalogue prototype for exploring films,
 - External lookup links on each work: IMDb search and a Google search restricted to Rotten Tomatoes pages. Book entries also link to Open Library search.
 - 100 December 2026 Finnish-market additions covering Netflix, Disney+, HBO Max, Yle Areena, Prime Video and current cinema releases.
 - Dated availability labels (checked 21 December 2026); service and cinema availability can change by region and date.
-- One clearly attributed public editorial review by the project owner for the Netflix series Ökyhuijarit (original title: Grifters), rated 6.5/10.
+- Three clearly attributed public editorial reviews by the project owner: *Spirited Away* (9/10), *The Matrix* (9.5/10) and the Netflix series *Ökyhuijarit* (English title: *Grifters*, 6.5/10). These are editorial reviews by the site creator, separate from visitor demo ratings.
 - Personal demo ratings and optional comments, stored in the visitor's current browser.
 - Catalogue-card rating labels use placeholder test text (`Test test · test numbers`) unless a work has an explicitly attributed owner review. The Ökyhuijarit review is project editorial content; visitor ratings remain browser-local.
 - A local-only form for suggesting works.
@@ -41,7 +41,7 @@ See [Sources and licences](sources.html) for the current list of services and th
 
 ## Visitor data and privacy
 
-The suggestion and rating forms are local browser demonstrations. Catalogue-card rating text is a placeholder except for explicitly attributed editorial owner reviews such as Ökyhuijarit. The Ökyhuijarit owner review is published as editorial catalogue content. Visitor ratings and comments are not published:
+The suggestion and rating forms are local browser demonstrations. Catalogue-card rating text is a placeholder except for works with explicitly attributed editorial reviews by the site creator. The three creator reviews listed above are published as editorial catalogue content. Visitor ratings and comments are not published:
 
 - Suggestions, ratings and optional comments are stored in the visitor's own browser using `localStorage`.
 - Entries are not sent to the maintainer, shared with other visitors or added to the public catalogue.
