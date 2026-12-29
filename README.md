@@ -18,6 +18,11 @@ A bilingual portfolio website presenting selected projects, work samples and exp
 | [Media & communications](media-ja-viestinta.html) | Media production, design and communications |
 | [Contact](yhteystiedot.html) | Contact details and professional links |
 
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a Mermaid architecture diagram, page map and delivery-flow notes.
+
 ## Technologies
 
 Static **HTML, CSS and JavaScript**, published with GitHub Pages. PrismJS provides C# syntax highlighting on the work-samples page. No build step or npm dependencies are required.
